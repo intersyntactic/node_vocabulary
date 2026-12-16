@@ -444,7 +444,9 @@ final class RuleName {
 /// permissions, so a second claim on one account is a mistake to stop, not
 /// a tie to break.
 ///
-/// People and their accounts keep the order they were given in.
+/// [PersonAccounts.of] keeps people in the order they were given in.
+/// [PersonAccounts.fromJson] has them by name, since a [JsonObject] holds
+/// its keys sorted. A person's accounts keep their order either way.
 final class PersonAccounts {
   PersonAccounts._(this._accountsOf, this._personOf);
 
@@ -479,7 +481,7 @@ final class PersonAccounts {
   /// The people list a rules file's `people` object holds, each key a
   /// person and each value a list of their accounts. A [JsonFieldException]
   /// whose [JsonFieldException.path] names the part at fault by position
-  /// (`{0}`, `{0}[1]`), never by a key's text, when a key is not a person's
+  /// (`{0}`, `{0}[1]`, counting people by name), never by a key's text, when a key is not a person's
   /// name, a person has no account, a value is not an actor id, or an
   /// account is listed twice, under one person or two.
   factory PersonAccounts.fromJson(JsonObject json) {
@@ -490,16 +492,22 @@ final class PersonAccounts {
         for (final account in accounts.asList())
           (
             where: account.path,
-            id: account.asParsed(ActorId.parse, 'an actor id'),
+            id: account.asParsed(ActorId.parse, WantedPhrase('an actor id')),
           ),
       ],
     );
     for (final (:where, :key, value: ids) in listed) {
       final person =
           PersonName.parse(key) ??
-          (throw JsonFieldException.at(where, 'a person\'s name'));
+          (throw JsonFieldException.at(
+            where,
+            WantedPhrase('a person\'s name'),
+          ));
       if (ids.isEmpty) {
-        throw JsonFieldException.at(where, 'a list of at least one account');
+        throw JsonFieldException.at(
+          where,
+          WantedPhrase('a list of at least one account'),
+        );
       }
       final theirs = <ActorId>{};
       for (final (where: at, :id) in ids) {
@@ -507,8 +515,8 @@ final class PersonAccounts {
           throw JsonFieldException.at(
             at,
             other == person
-                ? 'an account not already listed for this person'
-                : 'an account no other person has',
+                ? WantedPhrase('an account not already listed for this person')
+                : WantedPhrase('an account no other person has'),
           );
         }
         personOf[id] = person;

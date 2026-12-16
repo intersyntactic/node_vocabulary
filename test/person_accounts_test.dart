@@ -143,11 +143,13 @@ void main() {
         () => read('{"hart": ["slack:T01/U9", "slack:T01/U9"]}'),
         throwsA(_faultAt('{0}[1]')),
       );
+      // People are read by name, so bea is {0} and claims U9 first; hart's
+      // claim is the second.
       expect(
         () => read(
           '{"hart": ["slack:T01/U9"], "bea": ["slack:T01/U7", "slack:T01/U9"]}',
         ),
-        throwsA(_faultAt('{1}[1]')),
+        throwsA(_faultAt('{1}[0]')),
       );
     });
 
