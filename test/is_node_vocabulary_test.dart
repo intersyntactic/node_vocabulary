@@ -1,12 +1,12 @@
 import 'dart:typed_data';
 
 import 'package:is_content_id/is_content_id.dart';
-import 'package:is_shapes/is_shapes.dart';
+import 'package:is_node_vocabulary/is_node_vocabulary.dart';
 import 'package:test/test.dart';
 
 const _hex = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
 
-/// Two shapes as a module declares them, both of which can be taken back.
+/// Two node types as a module declares them, both of which can be taken back.
 final class _Reaction implements Withdrawable {}
 
 final class _Message implements Withdrawable {}

@@ -1,8 +1,8 @@
-/// What a shape file uses to mark the fields a node is about, and to name a
-/// node, point at it exactly or by what it is about, say who wrote it, and
-/// take it back.
+/// What a file declaring node types uses to mark the fields a node is about,
+/// and to name a node, point at it exactly or by what it is about, say who
+/// wrote it, and take it back.
 ///
-/// A shape is a Dart type, and binding is the analyzer checking that an
+/// A node type is a Dart type, and binding is the analyzer checking that an
 /// offering's type can be assigned to an acceptor's
 /// (https://github.com/enspyrco/intersyntactic/issues/1069). Dart matches
 /// classes by name, so two modules that each declared a `TurnId` would have
@@ -10,8 +10,8 @@
 /// declared once, here, for every module that needs them.
 ///
 /// - [identity]: marks the fields a node is about.
-/// - [Value]: the other half, what a node currently says, when a shape gathers
-///   it into one type that can be revised whole.
+/// - [Value]: the other half, what a node currently says, when a node type
+///   gathers it into one type that can be revised whole.
 /// - [TurnId], [SemanticAnchor], and the [Target] made of the two: a node,
 ///   exactly and by what it is about.
 /// - [EntryId]: any entry recorded in the logbook, which a [TurnId] gives
@@ -23,18 +23,19 @@
 /// - [RuleName]: the row of the rules that a decision rests on.
 /// - [MissionId] and [TrajectoryId]: the mission a node is in, and the
 ///   trajectory, its line of turns, within it.
-/// - [Withdrawal]: takes back a node its author wrote, of a shape that is
-///   [Withdrawable].
+/// - [Withdrawal]: takes back a node its author wrote, of a node type that
+///   is [Withdrawable].
 ///
-/// The annotation shapes, a comment, a correction and an approval, are built
-/// on these in `is_annotation_shapes`. An annotation is a node an actor writes
-/// beside another node: it points at that node and never changes it.
+/// The annotation node types, a comment, a correction and an approval, are
+/// built on these in `is_annotation_vocabulary`. An annotation is a node an
+/// actor writes beside another node: it points at that node and never
+/// changes it.
 ///
 /// A node can be named three ways, each answering one question:
 ///
-/// - What is it about? Its anchor, a [SemanticAnchor]: its shape and its
-///   identity fields.
-/// - What does it say? Its version: its shape and all its fields.
+/// - What is it about? Its anchor, a [SemanticAnchor]: its node type and
+///   its identity fields.
+/// - What does it say? Its version: its node type and all its fields.
 /// - Which one, exactly? Its exact id, a [TurnId]: its parent and its bytes,
 ///   so it names the node's whole history.
 ///
@@ -42,16 +43,16 @@
 /// a new exact id, whatever made it: a message edited, a forecast reissued,
 /// a report run again. It is a new version only if it says something
 /// different. Every rule an annotation follows compares two of these: in
-/// `is_annotation_shapes`, an approval holds for a later node at its anchor
-/// with the same version, a correction is held when the node now at its
-/// anchor is another version than the one seen, and who saw what is the
+/// `is_annotation_vocabulary`, an approval holds for a later node at its
+/// anchor with the same version, a correction is held when the node now at
+/// its anchor is another version than the one seen, and who saw what is the
 /// exact id alone.
 ///
 /// A version has no type here yet. A reader compares what two nodes say
-/// itself, until a fixed byte layout for a shape's fields lets one hash name
-/// it (https://github.com/intersyntactic/shapes/issues/12). The "identity
-/// version" an anchor is hashed with is something else: a number on the
-/// shape, changed when the shape changes which fields are identity.
+/// itself, until a fixed byte layout for a node type's fields lets one hash
+/// name it (https://github.com/intersyntactic/node_vocabulary/issues/12). The
+/// "identity version" an anchor is hashed with is something else: a number on
+/// the node type, changed when it changes which fields are identity.
 ///
 /// An id is a class with a library-private constructor, made by `parse`,
 /// which returns null for a malformed one, or, where the bytes it names are
@@ -61,15 +62,15 @@
 /// or a [TrajectoryId] is made from that [EntryId] by `startedBy`. The
 /// logbook hashes the bytes it stores and every other reader takes the id it
 /// gives back, so no two programs hash an entry and disagree. A test builds
-/// an entry's id from a seed with `package:is_shapes/testing.dart`. Classes, not extension
-/// types, since a `String` can be cast to an extension type and skip every
-/// check. The two hashes are `Sha256Name`s from `is_content_id`, made with its
-/// `sha256`, so every name in intersyntactic is made by one sha256 that can be
-/// checked in one place.
+/// an entry's id from a seed with `package:is_node_vocabulary/testing.dart`.
+/// Classes, not extension types, since a `String` can be cast to an
+/// extension type and skip every check. The two hashes are `Sha256Name`s
+/// from `is_content_id`, made with its `sha256`, so every name in
+/// intersyntactic is made by one sha256 that can be checked in one place.
 ///
-/// It imports only `is_content_id` and `checked_json`, so a shape file may
-/// import it under import admission's pure list once they are on it
-/// (https://github.com/enspyrco/intersyntactic/issues/1046).
+/// It imports only `is_content_id` and `checked_json`, so a file declaring
+/// node types may import it under import admission's pure list once they are
+/// on it (https://github.com/enspyrco/intersyntactic/issues/1046).
 library;
 
 import 'dart:typed_data';
@@ -80,8 +81,8 @@ import 'package:is_content_id/is_content_id.dart';
 final _actorId = RegExp(r'^[a-z][a-z0-9-]*:[\x21-\x7e]+$');
 final _rulesFileName = RegExp(r'^[a-z][a-z0-9-]*$');
 
-/// Marks a field of a shape as identity: what the node is about. Every other
-/// field is its value: what it currently says.
+/// Marks a field of a node type as identity: what the node is about. Every
+/// other field is its value: what it currently says.
 ///
 /// ```dart
 /// final class SlackMessage {
@@ -92,12 +93,14 @@ final _rulesFileName = RegExp(r'^[a-z][a-z0-9-]*$');
 /// }
 /// ```
 ///
-/// A shape with no field marked has every field as identity. So revision is
-/// opt-in: a field is value, which a later node at the same anchor may say
-/// differently, only when its shape says so (https://github.com/enspyrco/intersyntactic/issues/1068).
+/// A node type with no field marked has every field as identity. So revision
+/// is opt-in: a field is value, which a later node at the same anchor may say
+/// differently, only when its node type says so
+/// (https://github.com/enspyrco/intersyntactic/issues/1068).
 ///
-/// Nothing runs it. The analyzer reads it from a shape file's source, by its
-/// type, [Identity] (https://github.com/enspyrco/intersyntactic/issues/1069).
+/// Nothing runs it. The analyzer reads it from the source of a file
+/// declaring node types, by its type, [Identity]
+/// (https://github.com/enspyrco/intersyntactic/issues/1069).
 /// Only a field's metadata annotations are read.
 const identity = Identity._();
 
@@ -109,10 +112,10 @@ final class Identity {
 }
 
 /// What a node currently says, gathered into one type: the fields that are
-/// not [identity], in a shape whose value can be revised whole.
+/// not [identity], in a node type whose value can be revised whole.
 ///
-/// A shape that can be corrected declares its own value as a class extending
-/// this one, under whatever name fits it, and holds it in one field:
+/// A node type that can be corrected declares its own value as a class
+/// extending this one, under whatever name fits it, and holds it in one field:
 ///
 /// ```dart
 /// final class RungVerdict extends Value {
@@ -130,9 +133,10 @@ final class Identity {
 /// ```
 ///
 /// A correction is generic over the value it proposes, bounded by this class
-/// (`NodeCorrection<V extends Value>`, in `is_annotation_shapes`). Classes match by
-/// name, so the analyzer refuses a correction that proposes one shape's value
-/// to another, even when their fields are the same. A record or an extension
+/// (`NodeCorrection<V extends Value>`, in `is_annotation_vocabulary`).
+/// Classes match by name, so the analyzer refuses a correction that proposes
+/// one node type's value to another, even when their fields are the same. A
+/// record or an extension
 /// type can't extend a class, so neither can be a value; and a class survives
 /// at run time, so a delivered value can be checked with `is`. Declare a
 /// value `final`: one with subclasses would let a correction proposing a
@@ -145,8 +149,8 @@ abstract base class Value {
   const Value();
 }
 
-/// A shape whose nodes can be taken back. A shape says so by implementing
-/// it, and [Withdrawal] takes only these:
+/// A node type whose nodes can be taken back. A node type says so by
+/// implementing it, and [Withdrawal] takes only these:
 ///
 /// ```dart
 /// final class NodeApproval implements Withdrawable { ... }
@@ -160,7 +164,7 @@ abstract interface class Withdrawable {}
 /// Takes back a [T]: the node at [target], which [by] wrote.
 ///
 /// A node is never changed once written, so taking one back is a new node.
-/// Readers apply one rule to every shape: an `X` counts while no later
+/// Readers apply one rule to every node type: an `X` counts while no later
 /// `Withdrawal<X>` from its author targets it. A withdrawal by anyone else
 /// counts for nothing, so a reader checks that [by] wrote [target].
 ///
@@ -255,14 +259,14 @@ final class EntryId extends Sha256Name {
   };
 }
 
-/// What a node is about: hashed from its shape and its identity fields,
+/// What a node is about: hashed from its node type and its identity fields,
 /// never its parent or its value. So a reference to one node still finds a
 /// later one at its anchor, which says something new about the same thing.
 final class SemanticAnchor extends Sha256Name {
   SemanticAnchor._(super.digest);
 
-  /// The anchor of a node whose shape and identity fields, encoded, are
-  /// [identity]. How they are encoded is the shape language's to say
+  /// The anchor of a node whose node type and identity fields, encoded, are
+  /// [identity]. How they are encoded is the core's to say
   /// (https://github.com/enspyrco/intersyntactic/issues/1068).
   factory SemanticAnchor.of(Uint8List identity) =>
       SemanticAnchor._(sha256(identity));

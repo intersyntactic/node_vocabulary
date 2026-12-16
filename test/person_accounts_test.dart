@@ -1,5 +1,5 @@
 import 'package:checked_json/checked_json.dart';
-import 'package:is_shapes/is_shapes.dart';
+import 'package:is_node_vocabulary/is_node_vocabulary.dart';
 import 'package:test/test.dart';
 
 ActorId _id(String s) => ActorId.parse(s)!;

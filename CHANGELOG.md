@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.0 (is_node_vocabulary)
+
+- **Breaking:** renamed from `is_shapes`
+  (https://github.com/enspyrco/intersyntactic/issues/1193). Import
+  `package:is_node_vocabulary/is_node_vocabulary.dart` and
+  `package:is_node_vocabulary/testing.dart`; every type keeps its name and
+  behaviour. The docs say "node type" where they said "shape".
+
+The entries below were published as `is_shapes`.
+
 ## 0.8.0
 
 - **Breaking:** on `checked_json` ^0.6.0. A `JsonFieldException` has a

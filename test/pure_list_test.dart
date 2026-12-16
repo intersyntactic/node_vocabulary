@@ -5,8 +5,8 @@ import 'package:analyzer/dart/ast/ast.dart';
 import 'package:test/test.dart';
 
 /// Import admission's pure list
-/// (https://github.com/enspyrco/intersyntactic/issues/1046): what a shape
-/// file may import, so all this package may import too.
+/// (https://github.com/enspyrco/intersyntactic/issues/1046): what a file
+/// declaring node types may import, so all this package may import too.
 const _pureSdk = {
   'dart:async',
   'dart:collection',
@@ -19,7 +19,7 @@ const _purePackages = {
   'checked_json',
   'is_tools_api',
   'is_content_id',
-  'is_shapes',
+  'is_node_vocabulary',
 };
 
 /// Every URI a source's directives name, in every branch, as written, read
@@ -62,6 +62,10 @@ void main() {
           for (final uri in directiveUris(file.readAsStringSync()))
             if (!_isPure(uri)) '${file.path}: ${uri.toSource()}',
     ];
-    expect(violations, isEmpty, reason: 'a shape file may import only these');
+    expect(
+      violations,
+      isEmpty,
+      reason: 'a file declaring node types may import only these',
+    );
   });
 }

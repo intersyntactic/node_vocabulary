@@ -1,5 +1,5 @@
-import 'package:is_shapes/is_shapes.dart';
-import 'package:is_shapes/testing.dart';
+import 'package:is_node_vocabulary/is_node_vocabulary.dart';
+import 'package:is_node_vocabulary/testing.dart';
 import 'package:test/test.dart';
 
 void main() {

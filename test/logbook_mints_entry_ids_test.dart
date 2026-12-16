@@ -18,7 +18,7 @@ const _namedByALogbookEntry = {
 void main() {
   test('no id named by a logbook entry hashes bytes', () {
     final unit = parseString(
-      content: File('lib/is_shapes.dart').readAsStringSync(),
+      content: File('lib/is_node_vocabulary.dart').readAsStringSync(),
     ).unit;
     final classes = {
       for (final c in unit.declarations.whereType<ClassDeclaration>())

@@ -1,5 +1,5 @@
-/// Ids for tests to build fixtures with, kept out of `is_shapes.dart` so
-/// code outside a test has to import this library on purpose to reach them.
+/// Ids for tests to build fixtures with, kept out of `is_node_vocabulary.dart`
+/// so code outside a test has to import this library on purpose to reach them.
 ///
 /// Outside a test, an entry's id comes from the logbook, which hashes the
 /// bytes it stores; nothing else hashes bytes into an [EntryId] or a
@@ -13,7 +13,7 @@ import 'dart:convert';
 
 import 'package:is_content_id/is_content_id.dart';
 
-import 'is_shapes.dart';
+import 'is_node_vocabulary.dart';
 
 /// A made-up entry's id, the same for the same [seed].
 EntryId fixtureEntryId(String seed) => EntryId.parse(_digestHex(seed))!;

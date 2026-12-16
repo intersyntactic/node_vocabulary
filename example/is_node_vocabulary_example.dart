@@ -1,6 +1,6 @@
-// A module's own shape, the way its shape file declares it, with its
-// identity marked. Then a node of it taken back.
-import 'package:is_shapes/is_shapes.dart';
+// A module's own node type, the way the file declaring it writes it, with
+// its identity marked. Then a node of it taken back.
+import 'package:is_node_vocabulary/is_node_vocabulary.dart';
 
 /// A note: what it is about is when it was written; its text may be edited
 /// without it becoming a different note, and its author may take it back.
