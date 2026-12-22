@@ -168,6 +168,28 @@ void main() {
       }
     });
 
+    test('source is the text before the first colon', () {
+      for (final (id, source) in [
+        ('slack:T0001/U024BE7LH', 'slack'),
+        ('a:b:c', 'a'),
+        ('agent:example', 'agent'),
+        ('a0-b:!~', 'a0-b'),
+      ]) {
+        expect(
+          ActorId.parse(id)!.source,
+          ActorIdSource.parse(source),
+          reason: id,
+        );
+      }
+    });
+
+    test('source differs between platforms', () {
+      expect(
+        ActorId.parse('slack:T0001/U024BE7LH')!.source,
+        isNot(ActorId.parse('teams:29:1abc')!.source),
+      );
+    });
+
     test('equal to an actor id with the same text', () {
       expect(
         ActorId.parse('slack:T0001/U024BE7LH'),
@@ -177,6 +199,23 @@ void main() {
         ActorId.parse('slack:T0001/U024BE7LH'),
         isNot(ActorId.parse('slack:T0001/U024BE7LI')),
       );
+    });
+  });
+
+  group('ActorIdSource', () {
+    test(
+      'parse reads a lower-case letter, then letters, digits or hyphens',
+      () {
+        for (final s in ['slack', 'a', 'whatsapp-linked', 'a0-b']) {
+          expect(ActorIdSource.parse(s)?.value, s);
+        }
+      },
+    );
+
+    test('parse refuses anything else', () {
+      for (final s in ['', '0a', '-a', 'a_b', 'Slack', 'slack:', 'a b']) {
+        expect(ActorIdSource.parse(s), isNull, reason: s);
+      }
     });
   });
 

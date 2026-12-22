@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- `ActorId.source`: the source that minted an id, as an `ActorIdSource`
+  (a lower-case letter, then lower-case letters, digits or hyphens). A
+  reader that knows which platform delivered an id compares the two, so a
+  relay for one platform can't name another platform's actor.
+
 ## 0.1.0 (is_node_vocabulary)
 
 - **Breaking:** renamed from `is_shapes`

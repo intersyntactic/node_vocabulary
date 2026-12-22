@@ -356,8 +356,38 @@ final class ActorId {
   /// colon, and the rest.
   static ActorId? parse(String s) => _actorId.hasMatch(s) ? ActorId._(s) : null;
 
+  /// The source that minted this id: the text before its first colon.
+  ActorIdSource get source =>
+      ActorIdSource._(value.substring(0, value.indexOf(':')));
+
   @override
   bool operator ==(Object other) => other is ActorId && other.value == value;
+
+  @override
+  int get hashCode => value.hashCode;
+
+  @override
+  String toString() => value;
+}
+
+/// The source that minted an [ActorId], such as `slack` or `agent`: a
+/// lower-case letter, then lower-case letters, digits or hyphens. A reader
+/// that knows which platform delivered an id compares this with it, so a
+/// relay for one platform can't name another platform's actor.
+final class ActorIdSource {
+  const ActorIdSource._(this.value);
+
+  /// The source, as text.
+  final String value;
+
+  /// [s] as the source of an actor id; null unless it is a lower-case
+  /// letter, then lower-case letters, digits or hyphens.
+  static ActorIdSource? parse(String s) =>
+      _rulesFileName.hasMatch(s) ? ActorIdSource._(s) : null;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ActorIdSource && other.value == value;
 
   @override
   int get hashCode => value.hashCode;

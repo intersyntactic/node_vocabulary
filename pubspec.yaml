@@ -3,7 +3,7 @@ description: >-
   What an intersyntactic file declaring node types uses to mark the fields a
   node is about, and to name a node, point at it exactly or by what it is
   about, say who wrote it, and take it back. Formerly is_shapes.
-version: 0.1.0
+version: 0.1.1
 repository: https://github.com/intersyntactic/node_vocabulary
 
 environment:
