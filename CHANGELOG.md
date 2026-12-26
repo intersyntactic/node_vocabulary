@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.1
+
+- `ActorId.source`: the source that minted an id, as an `ActorIdSource`
+  (a lower-case letter, then lower-case letters, digits or hyphens). A
+  reader that knows which platform delivered an id compares the two, so a
+  relay for one platform can't name another platform's actor.
+- `SemanticAnchor.of`'s doc says which bytes it hashes: the UTF-8 of
+  `jsonEncode` of a `JsonObject`, which checked_json keeps in RFC 8785's
+  canonical form.
+
 ## 0.1.0 (is_node_vocabulary)
 
 - **Breaking:** renamed from `is_shapes`

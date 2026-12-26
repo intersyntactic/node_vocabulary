@@ -266,8 +266,9 @@ final class SemanticAnchor extends Sha256Name {
   SemanticAnchor._(super.digest);
 
   /// The anchor of a node whose node type and identity fields, encoded, are
-  /// [identity]. How they are encoded is the core's to say
-  /// (https://github.com/enspyrco/intersyntactic/issues/1068).
+  /// [identity]: the UTF-8 of `jsonEncode` of a `JsonObject` holding them,
+  /// which checked_json keeps in RFC 8785's canonical form
+  /// (https://github.com/enspyrco/intersyntactic/issues/1118).
   factory SemanticAnchor.of(Uint8List identity) =>
       SemanticAnchor._(sha256(identity));
 
@@ -356,8 +357,38 @@ final class ActorId {
   /// colon, and the rest.
   static ActorId? parse(String s) => _actorId.hasMatch(s) ? ActorId._(s) : null;
 
+  /// The source that minted this id: the text before its first colon.
+  ActorIdSource get source =>
+      ActorIdSource._(value.substring(0, value.indexOf(':')));
+
   @override
   bool operator ==(Object other) => other is ActorId && other.value == value;
+
+  @override
+  int get hashCode => value.hashCode;
+
+  @override
+  String toString() => value;
+}
+
+/// The source that minted an [ActorId], such as `slack` or `agent`: a
+/// lower-case letter, then lower-case letters, digits or hyphens. A reader
+/// that knows which platform delivered an id compares this with it, so a
+/// relay for one platform can't name another platform's actor.
+final class ActorIdSource {
+  const ActorIdSource._(this.value);
+
+  /// The source, as text.
+  final String value;
+
+  /// [s] as the source of an actor id; null unless it is a lower-case
+  /// letter, then lower-case letters, digits or hyphens.
+  static ActorIdSource? parse(String s) =>
+      _rulesFileName.hasMatch(s) ? ActorIdSource._(s) : null;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ActorIdSource && other.value == value;
 
   @override
   int get hashCode => value.hashCode;
