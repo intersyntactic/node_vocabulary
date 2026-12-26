@@ -266,8 +266,9 @@ final class SemanticAnchor extends Sha256Name {
   SemanticAnchor._(super.digest);
 
   /// The anchor of a node whose node type and identity fields, encoded, are
-  /// [identity]. How they are encoded is the core's to say
-  /// (https://github.com/enspyrco/intersyntactic/issues/1068).
+  /// [identity]: the UTF-8 of `jsonEncode` of a `JsonObject` holding them,
+  /// which checked_json keeps in RFC 8785's canonical form
+  /// (https://github.com/enspyrco/intersyntactic/issues/1118).
   factory SemanticAnchor.of(Uint8List identity) =>
       SemanticAnchor._(sha256(identity));
 

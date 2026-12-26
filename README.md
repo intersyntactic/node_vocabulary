@@ -136,13 +136,6 @@ An annotation is a node an actor writes beside another node: it points at that
 node and never changes it, as in the
 [W3C Web Annotation model](https://www.w3.org/TR/annotation-model/).
 
-## Still open
-
-- **How a node becomes bytes.** `SemanticAnchor.of` hashes the bytes it is
-  given. Which bytes those are (a node type and its identity fields, encoded)
-  is the core's to say, so there is no `toJson` here yet
-  ([enspyrco/intersyntactic#1118](https://github.com/enspyrco/intersyntactic/issues/1118)).
-
 ## The pure list
 
 A file declaring node types may import only what import admission's pure list allows
