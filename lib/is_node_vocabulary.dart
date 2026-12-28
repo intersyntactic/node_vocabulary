@@ -259,15 +259,17 @@ final class EntryId extends Sha256Name {
   };
 }
 
-/// What a node is about: hashed from its node type and its identity fields,
-/// never its parent or its value. So a reference to one node still finds a
-/// later one at its anchor, which says something new about the same thing.
+/// What a node is about: hashed from its node type, the node type's identity
+/// version and its identity fields, never its parent or its value. So a
+/// reference to one node still finds a later one at its anchor, which says
+/// something new about the same thing.
 final class SemanticAnchor extends Sha256Name {
   SemanticAnchor._(super.digest);
 
-  /// The anchor of a node whose node type and identity fields, encoded, are
-  /// [identity]: the UTF-8 of `jsonEncode` of a `JsonObject` holding them,
-  /// which checked_json keeps in RFC 8785's canonical form
+  /// The anchor of a node whose node type, identity version and identity
+  /// fields, encoded, are [identity]: the UTF-8 of `jsonEncode` of a
+  /// `JsonObject` holding all three, which checked_json keeps in RFC 8785's
+  /// canonical form
   /// (https://github.com/enspyrco/intersyntactic/issues/1118).
   factory SemanticAnchor.of(Uint8List identity) =>
       SemanticAnchor._(sha256(identity));
